@@ -6,7 +6,7 @@
   <meta name="description" content="Official links of HEAVEN LEFT ME.">
   <meta name="theme-color" content="#0A0A0A">
   <link rel="canonical" href="https://links.heavenleftme.com/">
-  <link rel="icon" type="image/svg+xml" href="https://heavenleftme.com/assets/logo.svg">
+  <link rel="icon" type="image/svg" href="https://heavenleftme.com/assets/logo.svg">
   <title>HEAVEN LEFT ME | Official Links</title>
   <style>
     @font-face {
@@ -30,6 +30,7 @@
       --content-width: 440px;
       --header-logo-width: 110px;
       --footer-logo-width: 150px;
+      --footer-logo-offset: 17.5%; /* Optical centering of the asymmetric wordmark */
       --hover-fill-duration: .55s;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -124,7 +125,12 @@
       letter-spacing: .12em;
       text-transform: uppercase;
     }
-    .footer-logo { width: var(--footer-logo-width); max-height: 90px; margin-top: 42px; }
+    .footer-logo {
+      width: var(--footer-logo-width);
+      max-height: 90px;
+      margin-top: 42px;
+      transform: translateX(var(--footer-logo-offset));
+    }
     footer {
       padding: 0 20px 24px;
       color: var(--muted);
@@ -189,7 +195,7 @@
         <svg class="icon" aria-hidden="true"><use href="#i-contact"/></svg><span class="link-label">Contact</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
     </nav>
-    <!-- Centered band wordmark above the footer. -->
+    <!-- Optically centered band wordmark above the footer. -->
     <img class="footer-logo" src="https://heavenleftme.com/assets/Bandlogo2_1st%20Cycle.svg" alt="HEAVEN LEFT ME" decoding="async">
   </main>
   <footer>
