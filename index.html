@@ -1,26 +1,200 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HEAVEN LEFT ME | Official Links</title>
-    <style>
-        body {
-            background: #222222;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            display: grid;
-            place-content: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Official links of HEAVEN LEFT ME.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="canonical" href="https://links.heavenleftme.com/">
+  <link rel="icon" type="image/svg+xml" href="https://heavenleftme.com/assets/logo.svg">
+  <title>HEAVEN LEFT ME | Official Links</title>
+  <style>
+    @font-face {
+      font-family: "Pirata One";
+      src: local("Pirata One Regular"), local("Pirata One"),
+           url("assets/fonts/pirata-one-regular.woff2") format("woff2"),
+           url("assets/fonts/pirata-one-regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --black: #0A0A0A;   /* RAL 9005 approximation */
+      --graphite: #1C1C1C;/* RAL 9011 approximation */
+      --white: #F4F4F4;   /* RAL 9003 approximation */
+      --red: #75151E;     /* RAL 3004 approximation */
+      --muted: #BDBDBD;
+      --border: #414141;
+      --font-brand: "Pirata One", Georgia, "Times New Roman", serif;
+      --font-ui: Arial, Helvetica, sans-serif;
+      --content-width: 440px;
+      --header-logo-width: 110px;
+      --footer-logo-width: 150px;
+      --hover-fill-duration: .55s;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-brand);
+      font-weight: 400;
+      text-align: center;
+    }
+    .page {
+      width: min(var(--content-width), calc(100% - 40px));
+      margin: auto;
+      padding: 48px 0 32px;
+    }
+    .header-logo, .footer-logo {
+      display: block;
+      height: auto;
+      margin-inline: auto;
+      object-fit: contain;
+    }
+    .header-logo { width: var(--header-logo-width); max-height: 130px; }
+    h1 {
+      margin: 22px 0 8px;
+      font-size: clamp(2.1rem, 8vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+    .subtitle {
+      margin: 0 0 30px;
+      color: var(--muted);
+      font: 400 11px/1.5 var(--font-ui);
+      letter-spacing: .24em;
+    }
+    .links { display: grid; gap: 12px; }
+    .link {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) 24px;
+      align-items: center;
+      gap: 12px;
+      min-height: 62px;
+      padding: 12px 18px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--graphite);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.4rem;
+      line-height: 1.2;
+      transition: border-color .2s, transform .2s;
+    }
+    /* Fill active links from left to right without covering icons or text. */
+    a.link {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    a.link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform var(--hover-fill-duration) linear;
+      pointer-events: none;
+    }
+    a.link:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 4px;
+      border-color: var(--red);
+    }
+    a.link:focus-visible::before { transform: scaleX(1); }
+    @media (hover: hover) {
+      a.link:hover { border-color: var(--red); transform: translateY(-2px); }
+      a.link:hover::before { transform: scaleX(1); }
+    }
+    .icon { width: 23px; height: 23px; display: block; fill: currentColor; }
+    .arrow { width: 18px; height: 18px; justify-self: end; }
+    .pending { color: var(--muted); cursor: default; }
+    .link-label { min-width: 0; overflow-wrap: anywhere; }
+    .link-label small {
+      display: block;
+      margin-top: 4px;
+      font: 400 9px/1.3 var(--font-ui);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .footer-logo { width: var(--footer-logo-width); max-height: 90px; margin-top: 42px; }
+    footer {
+      padding: 0 20px 24px;
+      color: var(--muted);
+      font: 400 11px/1.7 var(--font-ui);
+    }
+    footer p { margin: 0; }
+    @media (max-width: 480px) {
+      .page { padding-top: 32px; }
+      .link { padding-inline: 14px; }
+      .footer-logo { margin-top: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .link, a.link::before { transition: none; }
+      a.link:hover { transform: none; }
+    }
+  </style>
 </head>
 <body>
-    <h1>HEAVEN LEFT ME</h1>
-    <p>OFFICIAL LINKS</p>
-    <p>COMING SOON</p>
+  <!-- Embedded SVG icon definitions: no external icon library. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M16.6 2c.2 1.7 1.1 3.2 2.5 4.1.9.6 1.9.9 2.9.9v3.7c-2 0-3.8-.6-5.3-1.7v6.8a6.7 6.7 0 1 1-6.7-6.7c.4 0 .8 0 1.2.1v3.8a3 3 0 1 0 1.7 2.7V2h3.7z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M21.6 7.1a2.9 2.9 0 0 0-2-2.1C17.8 4.5 12 4.5 12 4.5s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2.1A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.9 2.9 2.9 0 0 0 2 2.1c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2.1A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.9ZM10 15.3V8.7l5.7 3.3L10 15.3Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933ZM17.61 20.644h2.039L6.488 3.24H4.3l13.31 17.404Z"/></symbol>
+    <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><g fill="none" stroke="var(--graphite)" stroke-linecap="round"><path d="M6 9c4.5-1.3 8.6-.7 12 1.3" stroke-width="1.8"/><path d="M7 12.5c3.5-1 7-.5 10 1.2" stroke-width="1.5"/><path d="M8 16c2.8-.7 5.2-.3 7.5 1" stroke-width="1.3"/></g></symbol>
+    <symbol id="i-merch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-contact" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <main class="page">
+    <header>
+      <img class="header-logo" src="https://heavenleftme.com/assets/logo.svg" alt="" decoding="async">
+      <h1>HEAVEN LEFT ME</h1>
+      <p class="subtitle">OFFICIAL LINKS</p>
+    </header>
+    <nav class="links" aria-label="Official links">
+      <a class="link" href="https://heavenleftme.com/">
+        <svg class="icon" aria-hidden="true"><use href="#i-web"/></svg><span class="link-label">Website</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="link" href="https://www.instagram.com/heavenleftmeband/" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg><span class="link-label">Instagram</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="link" href="https://www.youtube.com/@heavenleftmeband" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg><span class="link-label">YouTube</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="link" href="https://www.tiktok.com/@heaven.left.me" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg><span class="link-label">TikTok</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="link" href="https://www.x.com/HEAVENLMBAND" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="link-label">X</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <!-- Replace these spans with real links once the destinations are available. -->
+      <span class="link pending">
+        <svg class="icon" aria-hidden="true"><use href="#i-spotify"/></svg><span class="link-label">Spotify<small>Coming soon</small></span><span></span>
+      </span>
+      <span class="link pending">
+        <svg class="icon" aria-hidden="true"><use href="#i-merch"/></svg><span class="link-label">Merchandise<small>Coming soon</small></span><span></span>
+      </span>
+      <!-- Contact: replace # with your contact URL or a mailto: address. -->
+      <a class="link" href="#">
+        <svg class="icon" aria-hidden="true"><use href="#i-contact"/></svg><span class="link-label">Contact</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </nav>
+    <!-- Centered band wordmark above the footer. -->
+    <img class="footer-logo" src="https://heavenleftme.com/assets/Bandlogo2_1st%20Cycle.svg" alt="HEAVEN LEFT ME" decoding="async">
+  </main>
+  <footer>
+    <p>&copy; 2026 HEAVEN LEFT ME</p>
+    <p>All Rights Reserved.</p>
+  </footer>
 </body>
 </html>
